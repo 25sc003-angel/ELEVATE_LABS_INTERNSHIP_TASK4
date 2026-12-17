@@ -1,0 +1,24 @@
+UFW Firewall Configuration - Practical Report :
+
+Objective :
+To configure and test firewall rules using UFW (Uncomplicated Firewall) in Kali Linux.
+
+Tools Used :
+-> Kali Linux
+-> PowerShell
+-> UFW
+-> Netcat (nc) 
+
+Activities Performed :
+-> Installed and enabled UFW.
+-> Checked the existing firewall status.
+-> Created a rule to block incoming TCP traffic on port 23 (Telnet).
+-> Used Netcat to test network connectivity.
+-> Configured an allow rule for SSH traffic on port 22.
+-> Verified firewall rules and removed the temporary Telnet blocking rule.
+
+Learning Outcome :
+Gained practical experience in configuring firewall rules, managing network access and testing connectivity using command-line tools. 
+
+Conclusion :
+Successfully explored basic firewall configuration and understood how UFW rules can be used to control network connections.
