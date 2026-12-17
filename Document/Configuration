@@ -1,0 +1,90 @@
+UFW Firewall Configuration - Step-by-Step Documentation :
+
+Environment :
+-> Operating System: Kali Linux
+-> Terminal: PowerShell
+-> Firewall: UFW (Uncomplicated Firewall)
+-> Testing Tool: Netcat (nc)
+
+Step 1: Update Package Information and Install UFW
+Command: sudo apt update && sudo apt install ufw -y
+What it does:
+-> Updates the package information.
+-> Installs UFW (Uncomplicated Firewall).
+-> The "-y" option automatically confirms installation prompts.
+Purpose: To prepare the system for firewall configuration.
+
+Step 2: Enable the Firewall
+Command: sudo ufw enable
+What it does:
+-> Activates the UFW firewall.
+-> Enables firewall rule enforcement.
+Purpose: To start controlling network traffic according to firewall policies.
+
+Step 3: Check Firewall Status
+Command: sudo ufw status verbose
+What it does:
+-> Displays whether the firewall is active.
+-> Shows configured rules and default policies.
+Purpose: To inspect the current firewall configuration. 
+
+Step 4: Block Incoming Telnet Traffic
+Command: sudo ufw deny 23/tcp
+What it does:
+-> Creates a rule to deny incoming TCP traffic on port 23.
+-> Port 23 is commonly associated with Telnet.
+Purpose: To restrict incoming connections targeting the Telnet service.
+
+Step 5: Verify Firewall Rules
+Command: sudo ufw status numbered
+What it does:
+-> Displays firewall rules with individual numbers.
+-> Makes it easier to identify and manage configured rules.
+Purpose: To verify whether the Telnet blocking rule was added.
+
+Step 6: Test Network Connectivity
+Command: nc -zv 127.0.0.1 23
+What it does:
+-> Uses Netcat to check TCP connectivity to port 23.
+-> Displays whether a connection can be established.
+Purpose: To observe the connectivity behaviour of the tested port.
+Note: A failed connection alone does not confirm firewall blocking. 
+The destination service might not be running. A suitable test setup and firewall verification are necessary.
+
+Step 7: Allow Incoming SSH Traffic
+Command: sudo ufw allow 22/tcp
+What it does:
+-> Creates a rule allowing incoming TCP traffic on port 22.
+-> Port 22 is commonly associated with SSH (Secure Shell).
+Purpose: To permit SSH connections through the firewall.
+
+Step 8: Verify Updated Rules
+Command: sudo ufw status numbered
+What it does:
+-> Displays the updated firewall configuration.
+-> Shows the configured Telnet and SSH rules.
+Purpose: To confirm that the firewall rules are configured as intended.
+
+Step 9: Remove the Temporary Telnet Rule
+Command: sudo ufw delete deny 23/tcp
+What it does:
+-> Removes the previously configured Telnet blocking rule.
+Purpose: To clean up the temporary test configuration.
+
+Step 10: Document Command History
+Command: Get-History | Select-Object -Last 10 | Out-File -FilePath firewall_lab_steps.txt
+What it does:
+-> Retrieves the last 10 commands from PowerShell history.
+-> Saves them into a text file named "firewall_lab_steps.txt".
+Purpose: To maintain a record of the commands used during the practical.
+
+Final Learning Outcome :
+Through this practical, I explored:
+-> Installing and enabling a Linux firewall.
+-> Configuring ALLOW and DENY rules.
+-> Understanding port-based traffic filtering.
+-> Testing TCP connectivity using Netcat.
+-> Verifying and managing firewall configurations.
+
+Conclusion: 
+This lab provided practical exposure to firewall management and helped me understand how network traffic can be controlled through predefined security policies.
