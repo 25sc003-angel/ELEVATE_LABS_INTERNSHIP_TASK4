@@ -1,0 +1,36 @@
+How Does a Firewall Filter Network Traffic?
+
+A firewall is a network security mechanism that monitors incoming and outgoing traffic and controls it according to predefined security rules.
+
+How It Works
+
+1. Traffic Arrival: A network connection request reaches the system.
+2. Inspection: The firewall examines the traffic based on details such as port numbers, protocols and direction.
+3. Rule Matching: It compares the traffic against configured firewall rules.
+4. Decision: Traffic is either allowed or denied based on the matching rule.
+5. Default Policy: If no specific rule matches, the firewall applies its default policy.
+
+Types of Firewall Actions
+
+- ALLOW: Permits the specified network traffic.
+- DENY: Blocks the specified network traffic.
+- REJECT: Blocks traffic and sends a rejection response.
+
+Practical Example
+
+Port| Service| Action
+23  | Telnet | Deny
+22  | SSH    | Allow
+
+In this example, incoming Telnet connections are restricted, while SSH connections are permitted.
+
+Why Is Traffic Filtering Important?
+
+- Prevents unauthorised network access.
+- Restricts unwanted connections.
+- Controls communication through specific ports.
+- Adds an additional layer of system security.
+
+Key Takeaway
+
+A firewall works like a security checkpoint for network communication. It evaluates traffic against predefined rules and decides which connections can pass and which should be blocked.
